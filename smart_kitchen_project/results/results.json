@@ -1,0 +1,463 @@
+{
+ "n_records": 201600,
+ "days": 7.0,
+ "missing_raw": {
+  "temperature": 906,
+  "humidity": 906
+ },
+ "class_share_raw": {
+  "normal": 0.7096,
+  "cooking": 0.2184,
+  "gas_leak": 0.0461,
+  "fire": 0.0258
+ },
+ "episodes": {
+  "cooking": 82,
+  "fire": 20,
+  "gas_leak": 27,
+  "normal": 167
+ },
+ "cleaning": {
+  "missing_temp_hum": 906,
+  "gas_spikes_removed": 201
+ },
+ "split": {
+  "train": {
+   "rows": 141214,
+   "episodes": 204,
+   "start": "2026-11-02 00:02:00",
+   "end": "2026-11-06 21:42:39",
+   "class_counts": {
+    "normal": 102003,
+    "cooking": 30439,
+    "gas_leak": 5963,
+    "fire": 2809
+   }
+  },
+  "val": {
+   "rows": 29880,
+   "episodes": 43,
+   "start": "2026-11-06 21:44:42",
+   "end": "2026-11-07 22:38:39",
+   "class_counts": {
+    "normal": 22137,
+    "cooking": 6208,
+    "fire": 1249,
+    "gas_leak": 286
+   }
+  },
+  "test": {
+   "rows": 30386,
+   "episodes": 49,
+   "start": "2026-11-07 22:40:42",
+   "end": "2026-11-08 23:59:57",
+   "class_counts": {
+    "normal": 18885,
+    "cooking": 7311,
+    "gas_leak": 3043,
+    "fire": 1147
+   }
+  }
+ },
+ "top_corr": [
+  [
+   "temperature",
+   "temp_mean_30s",
+   0.998
+  ],
+  [
+   "gas_ppm",
+   "gas_mean_30s",
+   0.997
+  ],
+  [
+   "temp_mean_30s",
+   "temp_max_2m",
+   0.992
+  ],
+  [
+   "humidity",
+   "hum_mean_30s",
+   0.992
+  ],
+  [
+   "temperature",
+   "temp_max_2m",
+   0.987
+  ],
+  [
+   "gas_mean_30s",
+   "gas_max_2m",
+   0.976
+  ],
+  [
+   "gas_ppm",
+   "gas_max_2m",
+   0.968
+  ],
+  [
+   "fridge_open",
+   "fridge_open_s",
+   0.783
+  ]
+ ],
+ "model_selection": {
+  "Logistic Regression": {
+   "best_params": {
+    "C": 0.1
+   },
+   "val_f1_macro": 0.7422,
+   "grid_size": 3
+  },
+  "Random Forest": {
+   "best_params": {
+    "max_depth": null,
+    "min_samples_leaf": 5
+   },
+   "val_f1_macro": 0.8199,
+   "grid_size": 6
+  },
+  "Gradient Boosting": {
+   "best_params": {
+    "learning_rate": 0.1,
+    "max_depth": 8
+   },
+   "val_f1_macro": 0.777,
+   "grid_size": 4
+  }
+ },
+ "cv_group_kfold_f1_macro": {
+  "Logistic Regression": {
+   "mean": 0.7968,
+   "std": 0.0466
+  },
+  "Random Forest": {
+   "mean": 0.8375,
+   "std": 0.0178
+  },
+  "Gradient Boosting": {
+   "mean": 0.8376,
+   "std": 0.0224
+  }
+ },
+ "test_results": {
+  "Logistic Regression": {
+   "train_time_s": 2.11,
+   "inference_ms_per_sample": 0.0002,
+   "model_size_kb": 2.8,
+   "accuracy": 0.9226,
+   "balanced_accuracy": 0.8897,
+   "precision_macro": 0.8354,
+   "recall_macro": 0.8897,
+   "f1_macro": 0.8602,
+   "precision_weighted": 0.928,
+   "recall_weighted": 0.9226,
+   "f1_weighted": 0.9243,
+   "hazard_recall": 0.9038,
+   "false_alarm_rate": 0.0399,
+   "per_class": {
+    "normal": {
+     "precision": 0.9748,
+     "recall": 0.9289,
+     "f1": 0.9513,
+     "support": 18885.0
+    },
+    "cooking": {
+     "precision": 0.908,
+     "recall": 0.9387,
+     "f1": 0.9231,
+     "support": 7311.0
+    },
+    "gas_leak": {
+     "precision": 0.7785,
+     "recall": 0.8916,
+     "f1": 0.8312,
+     "support": 3043.0
+    },
+    "fire": {
+     "precision": 0.6803,
+     "recall": 0.7995,
+     "f1": 0.7351,
+     "support": 1147.0
+    }
+   },
+   "confusion_matrix": [
+    [
+     17542,
+     465,
+     614,
+     264
+    ],
+    [
+     280,
+     6863,
+     63,
+     105
+    ],
+    [
+     146,
+     122,
+     2713,
+     62
+    ],
+    [
+     27,
+     108,
+     95,
+     917
+    ]
+   ]
+  },
+  "Random Forest": {
+   "train_time_s": 27.99,
+   "inference_ms_per_sample": 0.00741,
+   "model_size_kb": 73896.2,
+   "accuracy": 0.9457,
+   "balanced_accuracy": 0.8634,
+   "precision_macro": 0.9314,
+   "recall_macro": 0.8634,
+   "f1_macro": 0.8932,
+   "precision_weighted": 0.9455,
+   "recall_weighted": 0.9457,
+   "f1_weighted": 0.9445,
+   "hazard_recall": 0.7957,
+   "false_alarm_rate": 0.006,
+   "per_class": {
+    "normal": {
+     "precision": 0.9612,
+     "recall": 0.9818,
+     "f1": 0.9714,
+     "support": 18885.0
+    },
+    "cooking": {
+     "precision": 0.9108,
+     "recall": 0.9475,
+     "f1": 0.9288,
+     "support": 7311.0
+    },
+    "gas_leak": {
+     "precision": 0.9464,
+     "recall": 0.8009,
+     "f1": 0.8676,
+     "support": 3043.0
+    },
+    "fire": {
+     "precision": 0.9071,
+     "recall": 0.7236,
+     "f1": 0.805,
+     "support": 1147.0
+    }
+   },
+   "confusion_matrix": [
+    [
+     18542,
+     270,
+     46,
+     27
+    ],
+    [
+     301,
+     6927,
+     39,
+     44
+    ],
+    [
+     332,
+     260,
+     2437,
+     14
+    ],
+    [
+     116,
+     148,
+     53,
+     830
+    ]
+   ]
+  },
+  "Gradient Boosting": {
+   "train_time_s": 10.46,
+   "inference_ms_per_sample": 0.01057,
+   "model_size_kb": 1441.3,
+   "accuracy": 0.9289,
+   "balanced_accuracy": 0.8647,
+   "precision_macro": 0.8619,
+   "recall_macro": 0.8647,
+   "f1_macro": 0.863,
+   "precision_weighted": 0.9296,
+   "recall_weighted": 0.9289,
+   "f1_weighted": 0.9291,
+   "hazard_recall": 0.8351,
+   "false_alarm_rate": 0.0224,
+   "per_class": {
+    "normal": {
+     "precision": 0.964,
+     "recall": 0.9496,
+     "f1": 0.9568,
+     "support": 18885.0
+    },
+    "cooking": {
+     "precision": 0.8971,
+     "recall": 0.9447,
+     "f1": 0.9203,
+     "support": 7311.0
+    },
+    "gas_leak": {
+     "precision": 0.8774,
+     "recall": 0.84,
+     "f1": 0.8583,
+     "support": 3043.0
+    },
+    "fire": {
+     "precision": 0.709,
+     "recall": 0.7245,
+     "f1": 0.7167,
+     "support": 1147.0
+    }
+   },
+   "confusion_matrix": [
+    [
+     17933,
+     485,
+     230,
+     237
+    ],
+    [
+     285,
+     6907,
+     55,
+     64
+    ],
+    [
+     290,
+     157,
+     2556,
+     40
+    ],
+    [
+     94,
+     150,
+     72,
+     831
+    ]
+   ]
+  },
+  "Threshold rule (firmware)": {
+   "accuracy": 0.6277,
+   "balanced_accuracy": 0.2666,
+   "precision_macro": 0.6356,
+   "recall_macro": 0.2666,
+   "f1_macro": 0.2236,
+   "precision_weighted": 0.5184,
+   "recall_weighted": 0.6277,
+   "f1_weighted": 0.4906,
+   "hazard_recall": 0.0477,
+   "false_alarm_rate": 0.0007,
+   "per_class": {
+    "normal": {
+     "precision": 0.6256,
+     "recall": 0.9994,
+     "f1": 0.7695,
+     "support": 18885.0
+    },
+    "cooking": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 7311.0
+    },
+    "gas_leak": {
+     "precision": 0.9167,
+     "recall": 0.0651,
+     "f1": 0.1215,
+     "support": 3043.0
+    },
+    "fire": {
+     "precision": 1.0,
+     "recall": 0.0017,
+     "f1": 0.0035,
+     "support": 1147.0
+    }
+   },
+   "confusion_matrix": [
+    [
+     18874,
+     0,
+     11,
+     0
+    ],
+    [
+     7304,
+     0,
+     7,
+     0
+    ],
+    [
+     2845,
+     0,
+     198,
+     0
+    ],
+    [
+     1145,
+     0,
+     0,
+     2
+    ]
+   ]
+  }
+ },
+ "best_model": "Random Forest",
+ "error_analysis": {
+  "n_errors": 1650,
+  "error_rate": 0.0543,
+  "errors_in_first_20pct_of_episode": 0.73,
+  "error_pairs": {
+   "gas_leak->normal": 332,
+   "cooking->normal": 301,
+   "normal->cooking": 270,
+   "gas_leak->cooking": 260,
+   "fire->cooking": 148,
+   "fire->normal": 116
+  },
+  "burnt_cooking_samples": 500,
+  "burnt_cooking_error_rate": 0.054,
+  "onset_error_by_class": {
+   "normal": 0.051,
+   "cooking": 0.262,
+   "gas_leak": 0.68,
+   "fire": 0.909
+  },
+  "late_error_by_class": {
+   "normal": 0.01,
+   "cooking": 0.0,
+   "gas_leak": 0.078,
+   "fire": 0.116
+  }
+ },
+ "detection_delay": {
+  "Threshold rule (firmware)": {
+   "hazard_episodes": 12,
+   "detected": 3,
+   "median_delay_s": 720.0,
+   "mean_delay_s": 705.0
+  },
+  "Random Forest": {
+   "hazard_episodes": 12,
+   "detected": 12,
+   "median_delay_s": 132.0,
+   "mean_delay_s": 103.5
+  }
+ },
+ "permutation_importance_top": {
+  "temp_slope_2m": 0.1344,
+  "gas_ppm": 0.0693,
+  "hum_mean_30s": 0.0457,
+  "gas_mean_30s": 0.0256,
+  "hum_slope_2m": 0.0216,
+  "temperature": 0.0205,
+  "gas_slope_2m": 0.0191,
+  "temp_mean_30s": 0.0169
+ },
+ "ablation_raw_only_f1_macro": 0.7346
+}
